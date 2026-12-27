@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+*.log
+
+# Runtime data never belongs in the repository
+journal/
+commons/
+/data/
+spotify_token.json
+*.bak*
