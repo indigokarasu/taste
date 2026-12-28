@@ -4,6 +4,8 @@ Optional. Taste works without Chronicle.
 
 **To let Chronicle search your places, you don't need this file.** Name `scripts/taste_connector.py` as a connector in Chronicle. It only reads, and copies nothing. See Chronicle's `docs/connectors.md`.
 
+With the four files described at the end of `references/schemas.md`, it also brings preferences, brands, purchases and visits. To give an agent only a part, name the connector twice in Chronicle, each time with other `types`, such as `["place"]` and `["visit"]`, and let the agent read one of the two.
+
 Use this recipe only when the user asks for Taste places to be stored in Chronicle as entities, linked both ways. It writes to Chronicle's database, so say that first and take a backup.
 
 ## Scope

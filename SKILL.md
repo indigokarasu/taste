@@ -13,7 +13,7 @@ includes:
 license: MIT
 metadata:
   author: Indigo Karasu (indigokarasu)
-  version: "3.8.1"
+  version: "3.9.0"
   hermes:
     category: data-science
     config:
@@ -85,7 +85,7 @@ Taste owns behavior-driven preference modeling, signal extraction, entity enrich
 
 ## Ontology types
 
-**Place** (venues), **Thing/DigitalArtifact** (consumed media → ItemRecords), **Concept/Action** (signal types), **Concept/Idea** (cuisines, genres), **Entity/Person** (chefs, artists). Types: `spec-ocas-ontology.md`; schemas: `references/schemas.md`. The model lives in `{agent_root}/commons/data/ocas-taste/`.
+**Place** (venues), **Thing/DigitalArtifact** (consumed media → ItemRecords), **Concept/Action** (signal types), **Concept/Idea** (cuisines, genres), **Entity/Person** (chefs, artists). Types: `spec-ocas-ontology.md`; schemas: `references/schemas.md`, also for the optional `preferences.jsonl`, `brands.jsonl`, `purchases.jsonl` and `visits.jsonl`, written only when the user wants them. The model lives in `{agent_root}/commons/data/ocas-taste/`.
 
 ## Commands
 

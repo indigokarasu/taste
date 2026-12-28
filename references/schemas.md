@@ -131,6 +131,9 @@ If any extraction in a dedup group has `cancelled: true`, the entire group is ex
   "last_seen": "string — ISO 8601",
   "signal_count": "number",
   "visit_dates": ["string — ISO 8601, each consumption date"],
+  "visit_days": ["string, optional: YYYY-MM-DD, the days of the item's signals, each once"],
+  "aliases": ["string, optional: other names, such as those of doubles that were merged into this item"],
+  "merged_from": ["string, optional: the item_id of each of those doubles"],
   "enriched": "boolean",
   "enriched_at": "string|null — ISO 8601"
 }
@@ -193,3 +196,40 @@ Links are built from enriched attributes. Two restaurants sharing `cuisine: japa
   }
 }
 ```
+
+## Files that others fill
+
+Taste itself doesn't write these four files. The user, an agent or a script can put them in the same folder, and `scripts/taste_connector.py` reads them. All are optional. Write one only when the user wants it: they say more about a person than a list of restaurants.
+
+Each line is one JSON object. Only the field marked "needed" has to be there. Fields that aren't listed here are ignored, and so is a broken line.
+
+| File | Record type | Needed | Also |
+|---|---|---|---|
+| `preferences.jsonl` | `preference` | `statement` | `area`, `topic`, `signal`, `date` |
+| `brands.jsonl` | `brand` | `brand` | `kind`, `signal`, `evidence`, `dates` |
+| `purchases.jsonl` | `purchase` | `item` | `brand`, `kind`, `dates`, `kept`, `note` |
+| `visits.jsonl` | `visit` | `place` | `kind`, `city`, `address`, `dates`, `days`, `note` |
+
+Fields that all four can have:
+
+- `id`: text that stays the same when the line changes. Without it, the connector makes one from the needed field, with the topic, brand, city, address or first day where there is one. A later line with the same id takes the place of the earlier one.
+- `basis`: what the record is based on. `said` (the user said so), `partly_said`, `noted` (someone noted it) or `worked_out`, or your own words. Without it, a brand says how often it was bought, and a purchase says that an order doesn't show that the user likes it.
+- `source`: where it comes from, such as "a chat" or "the calendar".
+- The day or days: `date` for one, `dates` for a list, or `first` and `last`. A day is `2031-02-03`. A month (`2031-02`) or a year is fine when no more is known. Days in these files are taken as they stand.
+- `domain`, or else `kind` and `area`: what `skip_domains` looks at.
+
+`signal` is free text, such as "likes", "prefers", "avoids" or "buys often". `kept` is true, false or text. `days` is a number, for when only the first and the last day are listed.
+
+```json
+{"id": "p1", "area": "travel", "topic": "seats", "statement": "Sits facing backwards on trains.", "basis": "said", "source": "a chat", "date": "2031-02"}
+{"brand": "Pretend Ferries", "kind": "ferry line", "signal": "avoids", "evidence": "Two missed crossings.", "basis": "said", "date": "2031-03-02"}
+{"item": "Stone birdbath", "brand": "Sample Birdbaths", "kind": "home", "date": "2031-01-20", "kept": false, "note": "May be a gift."}
+{"place": "Fakeville Museum of Kites", "kind": "museum", "city": "Fakeville", "dates": ["2030-07-04", "2031-05-06"], "basis": "worked_out", "source": "the calendar"}
+```
+
+(One line from each file.)
+
+### What the connector leaves out
+
+- `skip_domains` takes words. In `items.jsonl` and `signals.jsonl` a word has to be the whole `domain`. In the four files it is enough that the word stands in the kind, the area or the topic, so `"hotel"` also leaves out a "hotel stay". A place that is left out is also left out of `visits.jsonl` by its name. Free text, such as a note that names a hotel, isn't searched for it.
+- A time with six digits after the second, such as `2031-09-19T09:03:11.123456`, is the moment of an import and no visit (`scan_historical_date_bug.md`). In `items.jsonl` and `signals.jsonl` it doesn't count as a day.

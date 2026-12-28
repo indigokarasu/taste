@@ -60,7 +60,7 @@ exist, and before running the workflow it belongs to.
 | `scripts/taste_enrich_fix.py` | Fixes enrichment persistence — re-enriches and sets `enriched: true` (supports `--dry-run`, `--limit`) |
 | `scripts/taste_full_enrich.py` | Adds missing places from Styx and saved extractions, then enriches (schema drift: see `references/gotchas.md`). Never writes to Styx |
 | `scripts/taste_menu_monitor.py` | Scrapes restaurant menus, diffs against the last snapshot, reports new dishes |
-| `scripts/taste_connector.py` | To read places and purchases from another agent or from Chronicle: read-only, JSON out, standard library only |
+| `scripts/taste_connector.py` | To read places, purchases and preferences from another agent or from Chronicle: read-only, JSON out, standard library only |
 | `scripts/taste_scan.py` | Main CLI entry point (scan/incremental/historical/calendar); must run with `/usr/bin/python3` |
 | `scripts/verify_taste_delta.py` | **Run after every Styx delta write** — zero `place_id` collisions, `item_id` dupes, orphaned signals, doubled Styx signals |
 | `evals/evals.json` | When running or updating the skill's evaluation cases |

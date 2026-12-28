@@ -1,3 +1,23 @@
+## [3.9.0] - 2026-12-28
+
+### Fixed
+- `scripts/taste_connector.py` showed the moment of an old import as a visit, often as the last one. Such a moment no longer counts as a day. The place says "at least 3 times" instead, because there was a visit and only its day isn't known. A real visit on the same day stays.
+- A place that was merged with a double is found under its old name too, and visits saved under that name belong to it. They used to make a second record.
+- `signals.jsonl` may be missing. Any one of the files is enough.
+- Something left out with `skip_domains` could come back through a visit that was filed under another kind. It no longer does.
+- City, neighborhood, cuisine, price level, brand and usual orders are read where Taste keeps them, in `metadata`.
+
+### Added
+- The connector reads four more files, if they are there: `preferences.jsonl`, `brands.jsonl`, `purchases.jsonl` and `visits.jsonl`. Every record says what it is based on: the user said so, bought 6 times, a guess from one order. The fields are in `references/schemas.md`.
+- Days have their weekday, and a place says since when and how often in each year.
+- The option `types` reads only some types of record, such as `["place", "visit"]`.
+- `health` says from which day on there are records, how many the options leave out and how many have no name. `describe` suggests to Chronicle how to search these records.
+
+### Changed
+- The connector refuses an option it doesn't know. A misspelt `skip_domains` used to pass, and nothing was left out.
+
+Record ids stay the same. Only the second records of merged places are gone.
+
 ## [3.8.1] - 2026-12-27
 
 ### Changed

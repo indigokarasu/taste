@@ -5,7 +5,7 @@
 Learns what you like from where you really ate, stayed and shopped, and suggests new places that fit.
 
 **Skill name:** `ocas-taste`
-**Version:** 3.8.1
+**Version:** 3.9.0
 **Layer:** data-science
 **Author:** Indigo Karasu
 
@@ -55,7 +55,9 @@ Taste needs its own setup to collect signals, but anything can read them. This p
 python3 scripts/taste_connector.py search '{"query": "noodles"}' --options '{"data": "/path/to/ocas-taste"}'
 ```
 
-`data` is the folder with `signals.jsonl` and `items.jsonl`. To keep a kind of thing out of it, add `"skip_domains": ["hotel"]`.
+`data` is the folder with Taste's files. To keep a kind of thing out of every answer, add `"skip_domains": ["hotel"]`. To read only some types of record, add `"types": ["place", "visit"]`.
+
+Besides `items.jsonl` and `signals.jsonl`, which Taste writes, the connector reads four files that you or your agent can fill: `preferences.jsonl`, `brands.jsonl`, `purchases.jsonl` and `visits.jsonl`. Then it can also answer "which ferry line do I avoid" and "have I been to Fakeville". Each answer says what it is based on. The fields are in [references/schemas.md](references/schemas.md#files-that-others-fill).
 
 The other methods are `get`, `changes`, `health` and `describe`. They are the connector interface of [Chronicle](https://github.com/indigokarasu/chronicle-agent-context-and-memory/blob/main/docs/connectors.md), so Chronicle can search your places together with everything else it knows, from Hermes, Claude or any other agent. Taste works without Chronicle.
 
