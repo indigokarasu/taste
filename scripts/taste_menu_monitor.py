@@ -200,7 +200,8 @@ def scrape_dom(restaurant, cfg):
             lines.append(line)
         text = '\n'.join(lines)
         dishes = extract_dishes_from_text(text, cfg["dish_extraction"])
-        return {"status": "ok", "pdf_count": 0, "pdf_errors": 0, "dishes": dishes, "pdfs": []}
+        status = "ok" if dishes else "no_dishes_found"
+        return {"status": status, "pdf_count": 0, "pdf_errors": 0, "dishes": dishes, "pdfs": []}
     except Exception as e:
         return {"status": "error", "pdf_count": 0, "pdf_errors": 1, "dishes": [], "pdfs": [], "error": str(e)}
 
